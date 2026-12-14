@@ -1,6 +1,6 @@
 [package]
 name = "tauri-app-fb-auto"
-version = "0.1.0"
+version = "0.1.1"
 description = "AutoPost FB - Facebook Group & Comment Automation"
 authors = ["hnphduy99"]
 edition = "2024"
