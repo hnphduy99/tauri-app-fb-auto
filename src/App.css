@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+:root {
+  --background: oklch(0.995 0.002 256);
+  --foreground: oklch(0.18 0.015 256);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.015 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.015 256);
+  --primary: #1677ff;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.96 0.01 256);
+  --secondary-foreground: oklch(0.25 0.04 256);
+  --muted: oklch(0.965 0.006 256);
+  --muted-foreground: oklch(0.52 0.015 256);
+  --accent: #e6f4ff;
+  --accent-foreground: #1677ff;
+  --destructive: #ff4d4f;
+  --border: oklch(0.915 0.008 256);
+  --input: oklch(0.915 0.008 256);
+  --ring: #1677ff;
+  --chart-1: #1677ff;
+  --chart-2: #13c2c2;
+  --chart-3: #52c41a;
+  --chart-4: #faad14;
+  --chart-5: #722ed1;
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0.004 256);
+  --sidebar-foreground: oklch(0.2 0.015 256);
+  --sidebar-primary: #1677ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6f4ff;
+  --sidebar-accent-foreground: #1677ff;
+  --sidebar-border: oklch(0.915 0.008 256);
+  --sidebar-ring: #1677ff;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: oklch(0.145 0.005 256);
+  --foreground: oklch(0.96 0.004 256);
+  --card: oklch(0.195 0.008 256);
+  --card-foreground: oklch(0.96 0.004 256);
+  --popover: oklch(0.195 0.008 256);
+  --popover-foreground: oklch(0.96 0.004 256);
+  --primary: #1677ff;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.25 0.012 256);
+  --secondary-foreground: oklch(0.94 0.006 256);
+  --muted: oklch(0.24 0.01 256);
+  --muted-foreground: oklch(0.68 0.015 256);
+  --accent: oklch(0.26 0.035 256);
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d4f;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #1677ff;
+  --chart-1: #3c89e8;
+  --chart-2: #13a8a8;
+  --chart-3: #49aa19;
+  --chart-4: #d89614;
+  --chart-5: #642ab5;
+  --sidebar: oklch(0.165 0.006 256);
+  --sidebar-foreground: oklch(0.94 0.006 256);
+  --sidebar-primary: #1677ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.25 0.02 256);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: #1677ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+body {
+  @apply text-foreground;
+  font-family: -apple-system, "Segoe UI", "Roboto", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  overscroll-behavior: none;
+  min-height: 100vh;
+  min-width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+svg {
+  color: inherit;
+}
+
+/* Allow text selection in specific areas */
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  cursor: text !important;
+}
+
+/* Utility class for when pointer cursor is explicitly needed */
+.cursor-pointer,
+button {
+  cursor: pointer !important;
+}
+
+/* Required for drag regions to work with touch/pen on Windows */
+*[data-tauri-drag-region] {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+@utility gradient-text {
+  background-image: linear-gradient(90deg, var(--primary), #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
