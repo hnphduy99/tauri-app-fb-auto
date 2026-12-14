@@ -10,9 +10,9 @@
     "build:mac:arm64": "tauri build --target aarch64-apple-darwin --bundles dmg,app",
     "build:mac:x64": "tauri build --target x86_64-apple-darwin --bundles dmg,app",
     "build:mac:universal": "tauri build --target universal-apple-darwin --bundles dmg,app",
-    "build:win": "tauri build --bundles nsis,msi",
-    "build:win-x64": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc",
-    "build:linux": "tauri build --bundles appimage,deb",
+    "build:win": "tauri build --bundles nsis",
+    "build:win-x64": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis",
+    "build:linux": "tauri build --bundles appimage",
     "release:bump": "node scripts/bump-version.mjs",
     "preview": "vite preview",
     "tauri": "tauri"
